@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Switchboard runs a team of coding agents on your own machines. You steer from one chat; they plan, write code and open pull requests.">
+<meta name="theme-color" content="#14151c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314151c'/%3E%3Cpath d='M8 21 L16 9 L24 21 Z' fill='%23f2d64b'/%3E%3C/svg%3E">
+<title>Switchboard — run a team of coding agents on your own machines</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav">
+  <div class="container in">
+    <a class="brand" href="#top">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1b1e28" stroke="#2a2e3d"/><path d="M8 21 L16 9 L24 21 Z" fill="#f2d64b"/></svg>
+      <span>Switchboard</span>
+    </a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#machines">Machines</a>
+      <a href="#install">Install</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero container">
+    <div class="hero-copy">
+      <h1 class="display">Run a team of coding agents on your own machines.</h1>
+      <p class="lede">Switchboard coordinates agents on hardware you own. You steer from one chat. They plan, write code, open pull requests, and ask before anything leaves your network.</p>
+      <p class="actions">
+        <a class="btn" href="#install">Install Switchboard</a>
+        <a class="btn ghost" href="#features">See the features</a>
+      </p>
+      <p class="trust">Self-hosted. No accounts. GitHub and GitLab.</p>
+    </div>
+    <figure class="plate">
+      <span class="tabs"><span class="tab on">Chat</span><span class="tab">2 agents running</span></span>
+      <img src="assets/hero.webp" width="1000" height="720" alt="Switchboard chat with a coordinator agent delegating tasks: a helper agent reported back, an answered policy question, and an opened pull request card." decoding="async">
+    </figure>
+  </section>
+
+  <section class="feature container" id="features">
+    <div class="copy">
+      <span class="tabs"><span class="tab on">Pull requests</span><span class="tab">3 open</span></span>
+      <h2 class="display">You approve what leaves.</h2>
+      <p>Agents open draft pull requests as they work. Checks, reviews and conflicts sit next to the chat that made them, and merging stays your click.</p>
+      <ul class="legend">
+        <li><span class="dot draft"></span>Draft</li>
+        <li><span class="dot fail"></span>Checks failing</li>
+        <li><span class="dot ask"></span>Changes requested</li>
+        <li><span class="dot ok"></span>Merged</li>
+      </ul>
+    </div>
+    <figure class="plate wide">
+      <img src="assets/pulls.webp" width="1280" height="820" alt="The pull requests panel beside a chat: merged, draft and conflicted pull requests grouped by task, with checks and review counts." decoding="async">
+    </figure>
+  </section>
+
+  <section class="pair container">
+    <div class="half">
+      <span class="tabs"><span class="tab on">Plan</span><span class="tab">1 of 3</span></span>
+      <h2 class="display">The plan stays on the table.</h2>
+      <p>Every chat keeps a visible todo list: what runs, what waits, what is done. Each row links to the chat that owns it.</p>
+      <figure class="plate small">
+        <img src="assets/plan.webp" width="420" height="280" alt="The plan panel: three todos, one awaiting review, one done." decoding="async">
+      </figure>
+    </div>
+    <div class="half wide-half">
+      <span class="tabs"><span class="tab on">Artifacts</span><span class="tab">v2</span></span>
+      <h2 class="display">Long answers become documents.</h2>
+      <p>Plans, reports and canvases open beside the chat as versioned artifacts you can read, diff and expand while the work continues.</p>
+      <figure class="plate">
+        <img src="assets/artifact.webp" width="1280" height="560" alt="The artifact viewer open on a plan document with its title bar and version controls." decoding="async">
+      </figure>
+    </div>
+  </section>
+
+  <section class="feature container rev" id="machines">
+    <figure class="plate wide">
+      <img src="assets/machines.webp" width="1280" height="700" alt="Settings, Machines tab: this machine, a GPU box, a laptop being removed once idle, and an offline NAS, each with capacity bars." decoding="async">
+    </figure>
+    <div class="copy">
+      <span class="tabs"><span class="tab on">Machines</span><span class="tab">4 registered</span></span>
+      <h2 class="display">Your computers do the work.</h2>
+      <p>Register the machines chats may run on. Labels place work where it fits: a GPU box for builds, the idle laptop for tests. A machine leaves only after its last chat finishes.</p>
+    </div>
+  </section>
+
+  <section class="feature container">
+    <div class="copy">
+      <span class="tabs"><span class="tab on">Models</span><span class="tab">2 providers</span></span>
+      <h2 class="display">Any model. Your keys.</h2>
+      <p>Point agents at any provider you configure, local servers included. Keys stay on the server: agents reach models only through Switchboard.</p>
+    </div>
+    <figure class="plate wide">
+      <img src="assets/models.webp" width="1280" height="760" alt="Settings, Models tab: provider rows with model chips, per-model pricing, and the advisor and memory-search options." decoding="async">
+    </figure>
+  </section>
+
+  <section class="band container">
+    <p>Also in the box</p>
+    <ul>
+      <li>Project memory that survives chats</li>
+      <li>Scheduled automations</li>
+      <li>A second-opinion advisor</li>
+      <li>An Android client</li>
+      <li>JSON export of every chat</li>
+    </ul>
+  </section>
+
+  <section class="install" id="install">
+    <div class="container">
+      <h2 class="display">Install on your own server.</h2>
+      <p class="cmd"><code>make install</code></p>
+      <p class="lede">Then open the address it prints. No accounts, no telemetry, no cloud.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot container">
+  <p class="brandline">
+    <svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1b1e28" stroke="#2a2e3d"/><path d="M8 21 L16 9 L24 21 Z" fill="#f2d64b"/></svg>
+    Switchboard
+  </p>
+  <p>mesh-only · no accounts</p>
+</footer>
+</body>
+</html>

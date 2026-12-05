@@ -1,0 +1,148 @@
+/* Direction A — night console: the page lives in the app's own world.
+   Deep night ground, one committed accent (the app's yellow), display face
+   Bricolage Grotesque; screenshots sit as plates under app-style tab strips.
+   One authored motion moment: the hero plate rises once on load. */
+
+@keyframes sb-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero .plate { animation: sb-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 700 800;
+  font-display: swap;
+  src: url("assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --bg: #14151c;
+  --panel: #1b1e28;
+  --panel-2: #232734;
+  --line: #2a2e3d;
+  --ink: #e2e6f2;
+  --lede: #c3c9da;
+  --muted: #9aa2b8;
+  --accent: #f2d64b;
+  --accent-ink: #17181f;
+  --ok: #7dcf8c;
+  --warn: #e8b04b;
+  --bad: #e0708a;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.display { font-family: "Bricolage Grotesque", system-ui, sans-serif; letter-spacing: -0.03em; }
+h1, h2 { text-wrap: balance; }
+p { text-wrap: pretty; }
+.container { max-width: 1184px; margin: 0 auto; padding: 0 24px; }
+img { max-width: 100%; }
+a { color: var(--accent); }
+a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* nav */
+.nav { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+.nav .in { display: flex; align-items: center; justify-content: space-between; padding-top: 12px; padding-bottom: 12px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 17px; }
+.nav nav { display: flex; gap: 26px; }
+.nav nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
+.nav nav a:hover { color: var(--ink); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: center; padding-top: 88px; padding-bottom: 96px; }
+.hero h1 { margin: 0 0 20px; font-size: 54px; line-height: 1.06; font-weight: 800; text-wrap: balance; }
+.lede { margin: 0 0 28px; font-size: 18px; line-height: 1.6; color: var(--lede); max-width: 34em; }
+.actions { display: flex; gap: 14px; margin: 0 0 22px; }
+.btn {
+  display: inline-block; padding: 12px 22px; border-radius: 8px; text-decoration: none;
+  background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 16px;
+}
+.btn:hover { filter: brightness(1.06); }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); font-weight: 600; }
+.btn.ghost:hover { border-color: var(--muted); }
+.trust { margin: 0; color: var(--muted); font-size: 14px; }
+
+/* app-vocabulary tab strip + screenshot plates */
+.tabs { display: inline-flex; background: var(--panel); border: 1px solid var(--line); border-bottom: 0; border-radius: 10px 10px 0 0; overflow: hidden; margin-bottom: -1px; position: relative; z-index: 1; }
+.tab { padding: 7px 14px; font-size: 13px; color: var(--muted); border-left: 2px solid transparent; }
+.tab.on { color: var(--ink); background: var(--panel-2); border-left-color: var(--accent); font-weight: 600; }
+/* elevation declared once: the defined edge, with only a tight shadow under it */
+.plate { margin: 0; border: 1px solid var(--line); border-radius: 0 12px 12px 12px; overflow: hidden; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4); background: var(--panel); }
+.plate img { display: block; width: 100%; height: auto; }
+.plate.small { border-radius: 12px; }
+.plate.small + .tabs, .half .tabs { margin-bottom: 10px; }
+
+/* feature sections */
+.feature { display: grid; grid-template-columns: 4fr 8fr; gap: 56px; align-items: center; padding-top: 40px; padding-bottom: 40px; }
+.feature.rev { grid-template-columns: 8fr 4fr; }
+.feature h2 { margin: 14px 0 14px; font-size: 32px; line-height: 1.15; font-weight: 800; }
+.feature p { margin: 0; color: var(--lede); font-size: 16px; }
+.legend { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 22px 0 0; padding: 0; font-size: 14px; color: var(--muted); }
+.legend li { display: inline-flex; align-items: center; gap: 7px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; }
+.dot.draft { background: var(--muted); }
+.dot.fail { background: var(--bad); }
+.dot.ask { background: var(--warn); }
+.dot.ok { background: var(--ok); }
+
+.pair { display: grid; grid-template-columns: 4fr 8fr; gap: 56px; padding-top: 56px; padding-bottom: 56px; align-items: start; }
+.half h2 { margin: 14px 0 12px; font-size: 26px; line-height: 1.2; font-weight: 800; }
+.half p { margin: 0 0 20px; color: var(--lede); font-size: 16px; }
+.half .plate { border-radius: 12px; }
+
+/* band */
+.band { padding-top: 64px; padding-bottom: 64px; border-top: 1px solid var(--line); }
+.band p { margin: 0 0 18px; font-size: 14px; color: var(--muted); text-transform: none; letter-spacing: 0; }
+.band ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0; margin: 0; padding: 0; }
+.band li { padding: 0 22px; border-left: 1px solid var(--line); font-size: 15px; color: var(--lede); }
+.band li:first-child { padding-left: 0; border-left: 0; }
+
+/* install */
+.install { background: var(--accent); color: var(--accent-ink); padding: 72px 0; }
+.install h2 { margin: 0 0 22px; font-size: 36px; font-weight: 800; }
+.install .cmd { margin: 0 0 18px; }
+.install code {
+  display: inline-block; padding: 10px 18px; border-radius: 8px; background: var(--accent-ink); color: var(--accent);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 16px;
+}
+.install .lede { margin: 0; color: #3d3a20; font-size: 17px; }
+
+/* footer */
+.foot { display: flex; align-items: center; justify-content: space-between; padding-top: 28px; padding-bottom: 44px; color: var(--muted); font-size: 14px; }
+.foot p { margin: 0; }
+.brandline { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-weight: 600; }
+
+@media (max-width: 1020px) {
+  .hero, .feature, .feature.rev, .pair { grid-template-columns: 1fr; gap: 36px; }
+  .hero { padding-top: 56px; padding-bottom: 64px; }
+  .hero h1 { font-size: 42px; }
+  .band ul { gap: 12px 0; }
+}
+@media (max-width: 720px) {
+  .container { padding: 0 20px; }
+  .nav nav { gap: 16px; }
+  .nav nav a { font-size: 14px; }
+  .hero h1 { font-size: 36px; }
+  .feature h2 { font-size: 27px; }
+  .half h2 { font-size: 24px; }
+  .install h2 { font-size: 28px; }
+  .band li { padding: 0 14px; font-size: 14px; }
+  .foot { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
+@media (max-width: 480px) {
+  .hero h1 { font-size: 32px; }
+  .actions { flex-direction: column; align-items: flex-start; }
+  .nav nav { gap: 12px; }
+}
