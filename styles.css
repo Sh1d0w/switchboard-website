@@ -145,8 +145,6 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-
 .prose p, .prose li { font-size: 15.5px; line-height: 1.7; color: var(--lede); }
 .prose ul { padding-left: 20px; display: grid; gap: 8px; }
 .prose code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; color: var(--ink); }
-/* placeholders the site owner fills before publishing */
-.ph { display: inline-block; padding: 1px 8px; border-radius: 6px; background: var(--accent); color: var(--accent-ink); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; font-weight: 700; }
 
 @media (max-width: 1020px) {
   .hero, .feature, .feature.rev { grid-template-columns: 1fr; gap: 36px; }

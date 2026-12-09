@@ -15,9 +15,8 @@ ready for a docs generator of its own.
   not on the Play Store yet), a filmstrip of skills/advisor captures, and the install band
   with the real command (`swbctl setup`)
 - `privacy.html` — the privacy policy, required for the Google Play release. Written from the
-  apps' actual code (no accounts, no analytics, no telemetry, one server you name). Two
-  placeholders marked with yellow chips (`class="ph"`): effective date and contact email;
-  search for `class="ph"` to find them
+  apps' actual code (no accounts, no analytics, no telemetry, one server you name); the
+  effective date and contact email are filled in
 - `styles.css` — all styles; breakpoints at 1020 / 720 / 480 px stack the hero grids, the
   feature rows and the filmstrip (the nav collapses to the logo mark at 480 px). Two authored
   motion moments, both guarded by `prefers-reduced-motion`: the hero plate rise, and the
