@@ -1,0 +1,22 @@
+// Cloudflare Workers configuration — a static assets Worker (no Worker script).
+// `wrangler deploy` uploads everything in the assets directory (the repo root,
+// minus the files listed in .assetsignore) and serves it from Cloudflare's edge.
+// Docs: https://developers.cloudflare.com/workers/static-assets/
+//
+// To rename the Worker (and its <name>.<subdomain>.workers.dev URL), change
+// "name" here and redeploy; see DEPLOY.md for the custom-domain steps.
+{
+	"name": "switchboard-website",
+	"compatibility_date": "2026-12-09",
+	"assets": {
+		// The site is the repo root: index.html, privacy.html, styles.css, assets/.
+		"directory": ".",
+		// Multi-page static site, not an SPA: unmatched paths return 404
+		// (the default `not_found_handling` is deliberately left unset).
+		//
+		// Default html_handling ("auto-trailing-slash") serves /index.html at /
+		// and redirects /privacy.html -> /privacy; the in-page links keep working
+		// either way. Set it to "none" if you'd rather keep the .html URLs.
+		"html_handling": "auto-trailing-slash"
+	}
+}

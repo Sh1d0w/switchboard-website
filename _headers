@@ -1,0 +1,6 @@
+# Custom response headers for the static site, applied by Cloudflare on deploy
+# (https://developers.cloudflare.com/workers/static-assets/headers/).
+# The filenames are not content-hashed, so no `immutable`.
+
+/assets/*
+  Cache-Control: public, max-age=604800

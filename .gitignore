@@ -1,0 +1,4 @@
+# Created by `wrangler` locally (deploy bundles, dev server state)
+.wrangler/
+node_modules/
+.dev.vars

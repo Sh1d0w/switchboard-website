@@ -39,6 +39,9 @@ python3 -m http.server 8000
 
 Then open <http://127.0.0.1:8000/>.
 
+For deploying to Cloudflare Workers (automatic on push to `main`), see
+[DEPLOY.md](DEPLOY.md).
+
 ## Notes
 
 - The design source is the design-canvas artifact "Switchboard website rework" (direction A
