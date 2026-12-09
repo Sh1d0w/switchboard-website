@@ -95,7 +95,7 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-
 .tabs { display: inline-flex; background: var(--panel); border: 1px solid var(--line); border-bottom: 0; border-radius: 10px 10px 0 0; overflow: hidden; margin-bottom: -1px; position: relative; z-index: 1; }
 .tab { padding: 7px 14px; font-size: 13px; color: var(--muted); border-left: 2px solid transparent; }
 .tab.on { color: var(--ink); background: var(--panel-2); border-left-color: var(--accent); font-weight: 600; }
-.tab.soon { color: var(--accent); font-weight: 600; }
+.tab.live { color: var(--accent); font-weight: 600; }
 /* elevation declared once: the defined edge, with only a tight shadow under it */
 .plate { margin: 0; position: relative; border: 1px solid var(--line); border-radius: 0 12px 12px 12px; overflow: hidden; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4); background: var(--panel); }
 .plate img { display: block; width: 100%; height: auto; }
@@ -105,6 +105,10 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-
 .feature.rev { grid-template-columns: 8fr 4fr; }
 .feature h2 { margin: 14px 0 14px; font-size: 32px; line-height: 1.15; font-weight: 800; }
 .feature p { margin: 0; color: var(--lede); font-size: 16px; }
+
+/* Google Play badge: official asset, sized by height; its transparent padding is the clear space */
+.play-cta { margin: 20px 0 0; }
+.play-badge { display: block; height: 60px; width: auto; }
 
 /* also in the box: a filmstrip of unequal plates beside a copy column,
    not a grid of identical cards */
@@ -127,6 +131,8 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 16px;
 }
 .install .lede { margin: 0; color: #3d3a20; font-size: 17px; }
+.install-link { color: #17181f; font-weight: 600; }
+.install-link:hover { color: #000; }
 
 /* footer */
 .foot { padding-top: 28px; padding-bottom: 44px; color: var(--muted); font-size: 14px; }
@@ -136,6 +142,7 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-
 .foot .links { display: flex; gap: 22px; }
 .foot .links a { color: var(--muted); text-decoration: none; }
 .foot .links a:hover { color: var(--ink); }
+.foot .trademark { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
 
 /* privacy policy: prose in the same world */
 .prose { max-width: 78ch; margin: 0 auto; padding: 56px 24px 72px; }
