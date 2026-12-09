@@ -7,7 +7,7 @@ assets Worker** — Cloudflare serves the files from its edge, no Worker script 
 
 | File | Purpose |
 | --- | --- |
-| `wrangler.jsonc` | Deploys the repo root as the Worker's assets (see `DEPLOY.md` notes below on renaming) |
+| `wrangler.jsonc` | Deploys the repo root as the Worker's assets (renaming it: see "Changing the Worker name" below) |
 | `.assetsignore` | Keeps repo files (README, this file, `wrangler.jsonc`, `.github/`, …) out of the public site |
 | `_headers` | Caching: `/assets/*` gets `Cache-Control: public, max-age=604800` (a week; the filenames aren't content-hashed, so no `immutable`) |
 | `.github/workflows/deploy.yml` | Deploys on every push to `main`, and on demand via **Actions → Deploy to Cloudflare Workers → Run workflow** |
