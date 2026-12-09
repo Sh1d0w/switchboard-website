@@ -1,0 +1,20 @@
+# Files in the assets directory that must not be uploaded as public assets
+# (gitignore syntax; read by `wrangler deploy` — see
+# https://developers.cloudflare.com/workers/static-assets/binding/#ignoring-assets).
+# Note: _headers and _redirects are parsed by Cloudflare, not served, so they
+# are intentionally not listed here.
+
+# Repo metadata and tooling
+.git
+.github
+.wrangler
+node_modules
+
+# Docs and deployment configuration
+README.md
+DEPLOY.md
+wrangler.jsonc
+.assetsignore
+
+# OS noise
+.DS_Store
