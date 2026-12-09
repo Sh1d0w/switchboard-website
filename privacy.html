@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- TODO before publishing: fill the two placeholders on this page (search for class="ph"):
+     [EFFECTIVE DATE] and [CONTACT EMAIL]. The page is then served from the project's
+     public domain (the GitHub repos are private for now). -->
+<meta name="description" content="What data the Switchboard apps touch: no accounts, no analytics, no telemetry; they connect only to the server you name.">
+<meta name="theme-color" content="#14151c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314151c'/%3E%3Cpath d='M8 21 L16 9 L24 21 Z' fill='%23f2d64b'/%3E%3C/svg%3E">
+<title>Privacy policy — Switchboard</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav">
+  <div class="container in">
+    <a class="brand" href="index.html" aria-label="Switchboard">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1b1e28" stroke="#2a2e3d"/><path d="M8 21 L16 9 L24 21 Z" fill="#f2d64b"/></svg>
+      <span>Switchboard</span>
+    </a>
+    <nav>
+      <a href="index.html">← Back to the site</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article class="prose">
+    <h1 class="display">Privacy policy</h1>
+    <p class="lede">Switchboard is software you run yourself. The apps are clients: they connect only to a Switchboard server whose address you type in. This policy is written from the apps' code, not from a template. <b>Effective: <span class="ph">[EFFECTIVE DATE]</span></b></p>
+
+    <h2>The short version</h2>
+    <ul>
+      <li>Accounts do not exist: nothing to sign up for, and nothing to delete later.</li>
+      <li>The apps contain no analytics SDK, no advertising SDK and no crash reporting.</li>
+      <li>Nothing is sent to the Switchboard developers, or to anyone else: no telemetry of any kind.</li>
+      <li>The only server an app talks to is the one you name.</li>
+    </ul>
+
+    <h2>What the app stores on your device</h2>
+    <p>The app keeps a few preferences on your device: the server address you entered, your theme, and display settings. They never leave the device, and uninstalling the app removes them. System backup of the app is disabled, so Android copies none of it to your Google account.</p>
+
+    <h2>What leaves your device</h2>
+    <p>Everything you do in the app: the messages you send, the chats and documents you view, the approvals you give. All of it travels over the connection to your own Switchboard server, and nowhere else. The app refuses plain unencrypted connections except to your own machine or private network (loopback, private ranges, Tailscale-style mesh addresses); everything else is encrypted.</p>
+
+    <h2>Notifications</h2>
+    <p>When an agent needs you: a question, an approval, finished work. The app raises these itself, on your device, from its connection to your server. No push service (Firebase or any other) is involved.</p>
+
+    <h2>Microphone (dictation)</h2>
+    <p>With your permission, the microphone is used only for dictation in the message composer. Audio is handled by Android's built-in speech recognition, not by Switchboard: whether it runs on your device or through your device vendor's service is your device's setting, not ours. Switchboard receives the text like any other message; it records and stores no audio.</p>
+
+    <h2>What lives on your server</h2>
+    <p>Your Switchboard server is yours. It holds your projects, chats, memory, documents, and the API keys of the AI providers you configured, encrypted on that machine. Whoever operates the server you connect to controls that data; the Switchboard developers receive none of it. If you turn on backups, they are encrypted end to end to storage you choose, and the backup key is shown to you once: the storage provider only ever sees ciphertext.</p>
+    <p>If you connect to a server operated by someone else, that operator can see what you do on it, as with any service. Choose whose server you trust.</p>
+
+    <h2>AI providers and web search</h2>
+    <p>Model requests go from your server to the AI providers you configured, or to a model server on your own hardware. Their handling of prompts follows their own policies, not this one. If agents use web search, queries are made through your server's search proxy and leave your infrastructure like any web request.</p>
+
+    <h2>The desktop app</h2>
+    <p>The desktop app keeps the same stance: no telemetry, no accounts, it talks to your server only. On first launch it downloads the server tool (<code>swbctl</code>) from the project's GitHub releases: the one other destination, and it goes to GitHub, not to the developers.</p>
+
+    <h2>Children</h2>
+    <p>Switchboard is a development tool for adults and is not directed at children.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>If this policy changes, the new version replaces this page and carries a new effective date.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about this policy or the apps: <span class="ph">[CONTACT EMAIL]</span></p>
+  </article>
+</main>
+
+<footer class="foot container">
+  <div class="row">
+    <p class="brandline">
+      <svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1b1e28" stroke="#2a2e3d"/><path d="M8 21 L16 9 L24 21 Z" fill="#f2d64b"/></svg>
+      Switchboard · mesh-only, no accounts
+    </p>
+    <nav class="links">
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

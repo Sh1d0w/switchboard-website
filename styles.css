@@ -1,14 +1,33 @@
 /* Direction A — night console: the page lives in the app's own world.
    Deep night ground, one committed accent (the app's yellow), display face
    Bricolage Grotesque; screenshots sit as plates under app-style tab strips.
-   One authored motion moment: the hero plate rises once on load. */
+   Authored motion: the hero plate rises once on load, and the context panel
+   reveals itself as the section scrolls into view (CSS scroll-driven, no JS;
+   both guarded by prefers-reduced-motion). */
 
 @keyframes sb-rise {
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: none; }
 }
+@keyframes sb-reveal {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .hero .plate { animation: sb-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+}
+/* The signature: the context panel reveals itself as the section enters the
+   viewport, echoing the hero's rise; the gauge's own bar is a static capture,
+   so the section assembling is the motion. CSS scroll-driven, no JS; absent
+   where unsupported or reduced-motion is set. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .context .plate {
+      animation: sb-reveal 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 65%;
+    }
+  }
 }
 
 @font-face {
@@ -30,9 +49,6 @@
   --muted: #9aa2b8;
   --accent: #f2d64b;
   --accent-ink: #17181f;
-  --ok: #7dcf8c;
-  --warn: #e8b04b;
-  --bad: #e0708a;
 }
 
 * { box-sizing: border-box; }
@@ -75,39 +91,32 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-
 .trust { margin: 0; color: var(--muted); font-size: 14px; }
 
 /* app-vocabulary tab strip + screenshot plates */
+.plate-wrap { margin: 0; }
 .tabs { display: inline-flex; background: var(--panel); border: 1px solid var(--line); border-bottom: 0; border-radius: 10px 10px 0 0; overflow: hidden; margin-bottom: -1px; position: relative; z-index: 1; }
 .tab { padding: 7px 14px; font-size: 13px; color: var(--muted); border-left: 2px solid transparent; }
 .tab.on { color: var(--ink); background: var(--panel-2); border-left-color: var(--accent); font-weight: 600; }
+.tab.soon { color: var(--accent); font-weight: 600; }
 /* elevation declared once: the defined edge, with only a tight shadow under it */
-.plate { margin: 0; border: 1px solid var(--line); border-radius: 0 12px 12px 12px; overflow: hidden; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4); background: var(--panel); }
+.plate { margin: 0; position: relative; border: 1px solid var(--line); border-radius: 0 12px 12px 12px; overflow: hidden; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4); background: var(--panel); }
 .plate img { display: block; width: 100%; height: auto; }
-.plate.small { border-radius: 12px; }
-.plate.small + .tabs, .half .tabs { margin-bottom: 10px; }
 
 /* feature sections */
 .feature { display: grid; grid-template-columns: 4fr 8fr; gap: 56px; align-items: center; padding-top: 40px; padding-bottom: 40px; }
 .feature.rev { grid-template-columns: 8fr 4fr; }
 .feature h2 { margin: 14px 0 14px; font-size: 32px; line-height: 1.15; font-weight: 800; }
 .feature p { margin: 0; color: var(--lede); font-size: 16px; }
-.legend { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 22px 0 0; padding: 0; font-size: 14px; color: var(--muted); }
-.legend li { display: inline-flex; align-items: center; gap: 7px; }
-.dot { width: 8px; height: 8px; border-radius: 50%; }
-.dot.draft { background: var(--muted); }
-.dot.fail { background: var(--bad); }
-.dot.ask { background: var(--warn); }
-.dot.ok { background: var(--ok); }
 
-.pair { display: grid; grid-template-columns: 4fr 8fr; gap: 56px; padding-top: 56px; padding-bottom: 56px; align-items: start; }
-.half h2 { margin: 14px 0 12px; font-size: 26px; line-height: 1.2; font-weight: 800; }
-.half p { margin: 0 0 20px; color: var(--lede); font-size: 16px; }
-.half .plate { border-radius: 12px; }
-
-/* band */
-.band { padding-top: 64px; padding-bottom: 64px; border-top: 1px solid var(--line); }
-.band p { margin: 0 0 18px; font-size: 14px; color: var(--muted); text-transform: none; letter-spacing: 0; }
-.band ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0; margin: 0; padding: 0; }
-.band li { padding: 0 22px; border-left: 1px solid var(--line); font-size: 15px; color: var(--lede); }
-.band li:first-child { padding-left: 0; border-left: 0; }
+/* also in the box: a filmstrip of unequal plates beside a copy column,
+   not a grid of identical cards */
+.extras { padding-top: 64px; padding-bottom: 64px; }
+.extras h2 { margin: 0 0 28px; font-size: 32px; font-weight: 800; }
+.strip { display: grid; grid-template-columns: 5fr 4.6fr 4.4fr; gap: 20px; align-items: start; }
+.strip .plate { margin: 0; }
+.strip-copy { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 20px 22px; }
+.strip-copy h3 { margin: 0 0 12px; font-size: 15px; font-weight: 700; color: var(--ink); }
+.strip-copy ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.strip-copy li { font-size: 14px; line-height: 1.5; color: var(--lede); padding-left: 16px; position: relative; }
+.strip-copy li::before { content: ""; position: absolute; left: 0; top: 7px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 
 /* install */
 .install { background: var(--accent); color: var(--accent-ink); padding: 72px 0; }
@@ -120,15 +129,31 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-
 .install .lede { margin: 0; color: #3d3a20; font-size: 17px; }
 
 /* footer */
-.foot { display: flex; align-items: center; justify-content: space-between; padding-top: 28px; padding-bottom: 44px; color: var(--muted); font-size: 14px; }
+.foot { padding-top: 28px; padding-bottom: 44px; color: var(--muted); font-size: 14px; }
+.foot .row { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
 .foot p { margin: 0; }
 .brandline { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-weight: 600; }
+.foot .links { display: flex; gap: 22px; }
+.foot .links a { color: var(--muted); text-decoration: none; }
+.foot .links a:hover { color: var(--ink); }
+
+/* privacy policy: prose in the same world */
+.prose { max-width: 78ch; margin: 0 auto; padding: 56px 24px 72px; }
+.prose h1 { font-size: 40px; line-height: 1.1; font-weight: 800; margin: 0 0 14px; }
+.prose .lede { font-size: 17px; color: var(--lede); margin: 0 0 40px; max-width: none; }
+.prose h2 { font-size: 22px; font-weight: 800; margin: 40px 0 12px; }
+.prose p, .prose li { font-size: 15.5px; line-height: 1.7; color: var(--lede); }
+.prose ul { padding-left: 20px; display: grid; gap: 8px; }
+.prose code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; color: var(--ink); }
+/* placeholders the site owner fills before publishing */
+.ph { display: inline-block; padding: 1px 8px; border-radius: 6px; background: var(--accent); color: var(--accent-ink); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; font-weight: 700; }
 
 @media (max-width: 1020px) {
-  .hero, .feature, .feature.rev, .pair { grid-template-columns: 1fr; gap: 36px; }
+  .hero, .feature, .feature.rev { grid-template-columns: 1fr; gap: 36px; }
   .hero { padding-top: 56px; padding-bottom: 64px; }
   .hero h1 { font-size: 42px; }
-  .band ul { gap: 12px 0; }
+  .strip { grid-template-columns: 1fr 1fr; }
+  .strip-copy { grid-column: 1 / -1; }
 }
 @media (max-width: 720px) {
   .container { padding: 0 20px; }
@@ -136,13 +161,17 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-
   .nav nav a { font-size: 14px; }
   .hero h1 { font-size: 36px; }
   .feature h2 { font-size: 27px; }
-  .half h2 { font-size: 24px; }
+  .extras h2 { font-size: 27px; }
   .install h2 { font-size: 28px; }
-  .band li { padding: 0 14px; font-size: 14px; }
-  .foot { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .strip { grid-template-columns: 1fr; }
+  .foot .row { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .prose { padding-top: 40px; }
+  .prose h1 { font-size: 32px; }
 }
 @media (max-width: 480px) {
   .hero h1 { font-size: 32px; }
   .actions { flex-direction: column; align-items: flex-start; }
+  .nav .brand span { display: none; }
   .nav nav { gap: 12px; }
+  .nav nav a { font-size: 13px; }
 }
