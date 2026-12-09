@@ -11,8 +11,8 @@ ready for a docs generator of its own.
 
 - `index.html` — the page: the approved "night console" design (direction A of the redesign
   canvas), reworked to cover every current feature with a real screenshot: hero, dashboard,
-  review, canvas, context panel, machines, models, Android (marked *coming soon*: the app is
-  not on the Play Store yet), a filmstrip of skills/advisor captures, and the install band
+  review, canvas, context panel, machines, models, Android (live on Google Play, with the
+  official badge), a filmstrip of skills/advisor captures, and the install band
   with the real command (`swbctl setup`)
 - `privacy.html` — the privacy policy, required for the Google Play release. Written from the
   apps' actual code (no accounts, no analytics, no telemetry, one server you name); the
