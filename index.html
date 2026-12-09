@@ -12,13 +12,14 @@
 <body>
 <header class="nav">
   <div class="container in">
-    <a class="brand" href="#top">
+    <a class="brand" href="#top" aria-label="Switchboard">
       <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1b1e28" stroke="#2a2e3d"/><path d="M8 21 L16 9 L24 21 Z" fill="#f2d64b"/></svg>
       <span>Switchboard</span>
     </a>
     <nav>
       <a href="#features">Features</a>
       <a href="#machines">Machines</a>
+      <a href="#android">Android</a>
       <a href="#install">Install</a>
     </nav>
   </div>
@@ -28,103 +29,139 @@
   <section class="hero container">
     <div class="hero-copy">
       <h1 class="display">Run a team of coding agents on your own machines.</h1>
-      <p class="lede">Switchboard coordinates agents on hardware you own. You steer from one chat. They plan, write code, open pull requests, and ask before anything leaves your network.</p>
+      <p class="lede">You tell a project's coordinator what you want; it plans the work and starts agents, each in its own container, on its own branch, on the model you picked. They report back, ask you when a decision is yours, and open draft pull requests for you to review.</p>
       <p class="actions">
         <a class="btn" href="#install">Install Switchboard</a>
         <a class="btn ghost" href="#features">See the features</a>
       </p>
-      <p class="trust">Self-hosted. No accounts. GitHub and GitLab.</p>
+      <p class="trust">Self-hosted · no accounts · your mesh is the lock</p>
     </div>
-    <figure class="plate">
-      <span class="tabs"><span class="tab on">Chat</span><span class="tab">2 agents running</span></span>
-      <img src="assets/hero.webp" width="1000" height="720" alt="Switchboard chat with a coordinator agent delegating tasks: a helper agent reported back, an answered policy question, and an opened pull request card." decoding="async">
+    <figure class="plate-wrap">
+      <span class="tabs"><span class="tab on">Storefront</span><span class="tab">3 agents working</span></span>
+      <figure class="plate">
+        <img src="assets/hero.webp" width="1600" height="1107" alt="The desktop app's coordinator chat delegating three agents with two draft pull requests, beside the Android Dashboard on a phone">
+      </figure>
     </figure>
   </section>
 
   <section class="feature container" id="features">
     <div class="copy">
-      <span class="tabs"><span class="tab on">Pull requests</span><span class="tab">3 open</span></span>
-      <h2 class="display">You approve what leaves.</h2>
-      <p>Agents open draft pull requests as they work. Checks, reviews and conflicts sit next to the chat that made them, and merging stays your click.</p>
-      <ul class="legend">
-        <li><span class="dot draft"></span>Draft</li>
-        <li><span class="dot fail"></span>Checks failing</li>
-        <li><span class="dot ask"></span>Changes requested</li>
-        <li><span class="dot ok"></span>Merged</li>
-      </ul>
+      <span class="tabs"><span class="tab on">Dashboard</span><span class="tab">1 needs you</span></span>
+      <h2 class="display">See every agent at once.</h2>
+      <p>The Dashboard shows what is running, who is waiting on you, each agent's task list, your machines and today's spend. Questions and approvals land in one inbox.</p>
     </div>
     <figure class="plate wide">
-      <img src="assets/pulls.webp" width="1280" height="820" alt="The pull requests panel beside a chat: merged, draft and conflicted pull requests grouped by task, with checks and review counts." decoding="async">
+      <img src="assets/dashboard.webp" width="1592" height="1252" alt="The Dashboard: working, needs-you, queued, idle and done-today counts, the on-it-now list, tasks in flight, machines, automations, pull requests and today's cost">
     </figure>
   </section>
 
-  <section class="pair container">
-    <div class="half">
-      <span class="tabs"><span class="tab on">Plan</span><span class="tab">1 of 3</span></span>
-      <h2 class="display">The plan stays on the table.</h2>
-      <p>Every chat keeps a visible todo list: what runs, what waits, what is done. Each row links to the chat that owns it.</p>
-      <figure class="plate small">
-        <img src="assets/plan.webp" width="420" height="280" alt="The plan panel: three todos, one awaiting review, one done." decoding="async">
-      </figure>
-    </div>
-    <div class="half wide-half">
-      <span class="tabs"><span class="tab on">Artifacts</span><span class="tab">v2</span></span>
-      <h2 class="display">Long answers become documents.</h2>
-      <p>Plans, reports and canvases open beside the chat as versioned artifacts you can read, diff and expand while the work continues.</p>
-      <figure class="plate">
-        <img src="assets/artifact.webp" width="1280" height="560" alt="The artifact viewer open on a plan document with its title bar and version controls." decoding="async">
-      </figure>
-    </div>
-  </section>
-
-  <section class="feature container rev" id="machines">
-    <figure class="plate wide">
-      <img src="assets/machines.webp" width="1280" height="700" alt="Settings, Machines tab: this machine, a GPU box, a laptop being removed once idle, and an offline NAS, each with capacity bars." decoding="async">
+  <section class="feature container rev">
+    <figure class="plate">
+      <img src="assets/review.webp" width="688" height="1012" alt="The Changes panel: a diff with a comment box open on lines 6-8, a resolved question and two outdated comments">
     </figure>
     <div class="copy">
-      <span class="tabs"><span class="tab on">Machines</span><span class="tab">4 registered</span></span>
-      <h2 class="display">Your computers do the work.</h2>
-      <p>Register the machines chats may run on. Labels place work where it fits: a GPU box for builds, the idle laptop for tests. A machine leaves only after its last chat finishes.</p>
+      <span class="tabs"><span class="tab on">Review</span><span class="tab">#214</span></span>
+      <h2 class="display">You approve what leaves.</h2>
+      <p>Agents open draft pull requests as they work; checks, reviews and comments on the diff sit beside the chat that made them. Merging stays your click.</p>
     </div>
   </section>
 
   <section class="feature container">
     <div class="copy">
-      <span class="tabs"><span class="tab on">Models</span><span class="tab">2 providers</span></span>
-      <h2 class="display">Any model. Your keys.</h2>
-      <p>Point agents at any provider you configure, local servers included. Keys stay on the server: agents reach models only through Switchboard.</p>
+      <span class="tabs"><span class="tab on">Canvas</span><span class="tab">v3</span></span>
+      <h2 class="display">Design together on a canvas.</h2>
+      <p>Ask for a landing page or an app screen and an agent lays out directions side by side at real size. Click the part you want changed and say so: the comment goes straight to the agent, and every version is kept.</p>
     </div>
     <figure class="plate wide">
-      <img src="assets/models.webp" width="1280" height="760" alt="Settings, Models tab: provider rows with model chips, per-model pricing, and the advisor and memory-search options." decoding="async">
+      <img src="assets/canvas.webp" width="1600" height="906" alt="A design canvas with three directions of a coffee shop storefront side by side and a comment open on the hero buttons">
     </figure>
   </section>
 
-  <section class="band container">
-    <p>Also in the box</p>
-    <ul>
-      <li>Project memory that survives chats</li>
-      <li>Scheduled automations</li>
-      <li>A second-opinion advisor</li>
-      <li>An Android client</li>
-      <li>JSON export of every chat</li>
-    </ul>
+  <section class="feature container rev context">
+    <figure class="plate">
+      <img src="assets/context.webp" width="960" height="790" alt="The context gauge and its open panel: 89,400 of 200,000 tokens at 45%, summarises at ≈185k, and the per-category breakdown">
+    </figure>
+    <div class="copy">
+      <span class="tabs"><span class="tab on">Context</span><span class="tab">45%</span></span>
+      <h2 class="display">Know where the context goes.</h2>
+      <p>Hover the gauge and the panel shows what the model actually holds: system prompt, instructions, tools, conversation and tool results, and how much came from cache. The agent summarises before it's full; you watch it happen.</p>
+    </div>
+  </section>
+
+  <section class="feature container" id="machines">
+    <div class="copy">
+      <span class="tabs"><span class="tab on">Machines</span><span class="tab">2 of 3</span></span>
+      <h2 class="display">Your machines, one pool.</h2>
+      <p>Chats run on the server itself or on any other Linux computer you add over SSH. Labels send work where it fits; a machine leaves only after its last chat finishes. Each one reports the Tailscale it runs under.</p>
+    </div>
+    <figure class="plate wide">
+      <img src="assets/machines.webp" width="1880" height="1240" alt="Settings, Machines: this machine and gpu-box online, both on Tailscale 1.82.5, an offline file server, and the form to add a machine over SSH">
+    </figure>
+  </section>
+
+  <section class="feature container rev">
+    <figure class="plate wide">
+      <img src="assets/models.webp" width="1392" height="872" alt="Settings, Models: providers with model chips, per-model pricing, the advisor and memory search">
+    </figure>
+    <div class="copy">
+      <span class="tabs"><span class="tab on">Models</span><span class="tab">3 providers</span></span>
+      <h2 class="display">Any model. Your keys.</h2>
+      <p>Anthropic, OpenAI, Google, OpenRouter, or your own server: vLLM, llama.cpp, Ollama. Keys stay on the server: agents reach models only through Switchboard.</p>
+    </div>
+  </section>
+
+  <section class="feature container" id="android">
+    <div class="copy">
+      <span class="tabs"><span class="tab on">Android</span><span class="tab soon">coming soon</span></span>
+      <h2 class="display">The same team, in your pocket.</h2>
+      <p>The Android app is in final testing and coming to the Play Store soon. It will bring chats, the Dashboard, the inbox and approvals to your phone, with a notification when an agent needs you. No accounts and no tokens: your mesh is the lock.</p>
+    </div>
+    <figure class="plate wide">
+      <img src="assets/android.webp" width="1600" height="1034" alt="Three Android screens: the project drawer, a coordinator chat with its agents, and a chat with two draft pull request cards">
+    </figure>
+  </section>
+
+  <section class="container extras">
+    <h2 class="display">Also in the box.</h2>
+    <div class="strip">
+      <figure class="plate">
+        <img src="assets/skills.webp" width="1012" height="812" alt="The skills list: /bootstrap built-in, /code-review and /design-canvas as project skills">
+      </figure>
+      <figure class="plate">
+        <img src="assets/advisor.webp" width="1592" height="562" alt="An agent chat where the agent consulted the advisor while stuck, and the advisor's answer">
+      </figure>
+      <div class="strip-copy">
+        <h3>And the rest</h3>
+        <ul>
+          <li>Memory that survives chats</li>
+          <li>Automations: "every weekday at 9, triage new issues"</li>
+          <li>Connected tools: MCP servers, per project</li>
+          <li>Encrypted backups and restore</li>
+          <li>Usage, cost and JSON export</li>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <section class="install" id="install">
     <div class="container">
-      <h2 class="display">Install on your own server.</h2>
-      <p class="cmd"><code>make install</code></p>
-      <p class="lede">Then open the address it prints. No accounts, no telemetry, no cloud.</p>
+      <h2 class="display">Put it on your own hardware.</h2>
+      <p class="cmd"><code>swbctl setup</code></p>
+      <p class="lede">The desktop app runs the setup for you on first launch; the Android client is coming to the Play Store soon.</p>
     </div>
   </section>
 </main>
 
 <footer class="foot container">
-  <p class="brandline">
-    <svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1b1e28" stroke="#2a2e3d"/><path d="M8 21 L16 9 L24 21 Z" fill="#f2d64b"/></svg>
-    Switchboard
-  </p>
-  <p>mesh-only · no accounts</p>
+  <div class="row">
+    <p class="brandline">
+      <svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1b1e28" stroke="#2a2e3d"/><path d="M8 21 L16 9 L24 21 Z" fill="#f2d64b"/></svg>
+      Switchboard · mesh-only, no accounts
+    </p>
+    <nav class="links">
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
 </footer>
 </body>
 </html>
