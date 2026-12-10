@@ -2,7 +2,7 @@
   "client_id": "https://switchboard.beyond-reality.studio/oauth/client-metadata.json",
   "client_name": "Switchboard",
   "client_uri": "https://github.com/Sh1d0w/switchboard-core",
-  "logo_uri": "https://raw.githubusercontent.com/Sh1d0w/switchboard-core/main/docs/images/logo.png",
+  "logo_uri": "https://switchboard.beyond-reality.studio/logo.png",
   "application_type": "native",
   "redirect_uris": [
     "http://127.0.0.1:33418/callback",
