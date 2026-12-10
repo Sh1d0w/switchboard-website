@@ -1,5 +1,5 @@
 {
-  "client_id": "https://switchboard-website.radoslav-vitanov.workers.dev/oauth/client-metadata.json",
+  "client_id": "https://switchboard.beyond-reality.studio/oauth/client-metadata.json",
   "client_name": "Switchboard",
   "client_uri": "https://github.com/Sh1d0w/switchboard-core",
   "logo_uri": "https://raw.githubusercontent.com/Sh1d0w/switchboard-core/main/docs/images/logo.png",
