@@ -9,22 +9,21 @@ ready for a docs generator of its own.
 
 ## Structure
 
-- `index.html` — the page: the approved "night console" design (direction A of the redesign
-  canvas), reworked to cover every current feature with a real screenshot: hero, dashboard,
-  review, canvas, context panel, machines, models, Android (live on Google Play, with the
-  official badge), a filmstrip of skills/advisor captures, and the install band
-  with the real command (`swbctl setup`)
+- `index.html` — the page: the approved "product first" design (direction C of the redesign
+  canvas), stark white with a huge thesis headline, the current coordinator chat as the hero
+  shot, then a section per feature (setup/mesh, coordinator and sub-agents, approvals and
+  the advisor, canvas/artifacts, local models, machines, memory and skills, automations
+  and the feed, Android devices and video, context, Operator/sandboxing), the three apps
+  (Linux desktop, Mac, Android on Google Play with the official badge), and the install
+  band with the real command (`swbctl setup`)
 - `privacy.html` — the privacy policy, required for the Google Play release. Written from the
   apps' actual code (no accounts, no analytics, no telemetry, one server you name); the
-  effective date and contact email are filled in
-- `styles.css` — all styles; breakpoints at 1020 / 720 / 480 px stack the hero grids, the
-  feature rows and the filmstrip (the nav collapses to the logo mark at 480 px). Two authored
-  motion moments, both guarded by `prefers-reduced-motion`: the hero plate rise, and the
-  context panel revealing itself on scroll (CSS scroll-driven animations, no JavaScript;
-  both are simply static in browsers without support)
-- `assets/*.webp` — ten screenshots captured from the real apps (the desktop app's test
-  harness via `SB_SHOTS`, and the context/machines panes rendered from the app's own QML),
-  one consistent "Storefront" story across all of them
+  effective date and contact email are filled in. Restyled to match the page; text unchanged
+- `styles.css` — all styles; breakpoints at 1020 / 720 / 480 px stack the feature rows and
+  the app rows (the nav collapses to the logo mark at 480 px). No motion, no JavaScript
+- `assets/*.webp` — thirteen screenshots captured from the current apps (the desktop app's
+  test harness via `SB_SHOTS`/`SB_README_SHOTS`, the Mac memory inspector from the macOS
+  repo), one consistent "Storefront" story across the desktop ones
 - `assets/fonts/` — Bricolage Grotesque (OFL), self-hosted woff2; the display face, no
   system font stands in for it
 
