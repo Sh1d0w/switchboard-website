@@ -21,11 +21,11 @@ ready for a docs generator of its own.
   effective date and contact email are filled in. Restyled to match the page; text unchanged
 - `styles.css` — all styles; breakpoints at 1020 / 720 / 480 px stack the feature rows and
   the app rows (the nav collapses to the logo mark at 480 px). No motion, no JavaScript
-- `assets/*.webp` — twelve screenshots captured from the current apps (the desktop app's
-  test harness via `SB_SHOTS`/`SB_README_SHOTS`, the Mac memory inspector from the macOS
-  repo), one consistent "Storefront" story across the desktop ones; `video-browser.webp` is
-  one collage of two captures: the promo agent's chat with its video as a message, and the
-  tester's browser session over the checkout page
+- `assets/*.webp` — twelve screenshots captured from the current desktop app's test harness
+  (`SB_SHOTS`/`SB_README_SHOTS`) — the same captures as the desktop repo's README, so the
+  site and the README tell one story; `video-browser.webp` is one collage of two captures:
+  the promo agent's chat with its video as a message, and the tester's browser session over
+  the checkout page
 - `assets/fonts/` — Bricolage Grotesque (OFL), self-hosted woff2; the display face, no
   system font stands in for it
 
