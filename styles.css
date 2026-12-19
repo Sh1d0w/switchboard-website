@@ -75,6 +75,7 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid var(--ink); outline-off
 .plate img { display: block; width: 100%; height: auto; }
 .plate.tight img { height: 380px; object-fit: cover; object-position: top center; }
 .plate.tight.tall img { height: 440px; }
+.plate.tight.left img { object-position: top left; }
 .stack { display: grid; gap: 20px; }
 
 /* feature rows */
