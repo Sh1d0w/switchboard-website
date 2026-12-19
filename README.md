@@ -21,11 +21,12 @@ ready for a docs generator of its own.
   effective date and contact email are filled in. Restyled to match the page; text unchanged
 - `styles.css` — all styles; breakpoints at 1020 / 720 / 480 px stack the feature rows and
   the app rows (the nav collapses to the logo mark at 480 px). No motion, no JavaScript
-- `assets/*.webp` — twelve screenshots captured from the current desktop app's test harness
-  (`SB_SHOTS`/`SB_README_SHOTS`) — the same captures as the desktop repo's README, so the
-  site and the README tell one story; `video-browser.webp` is one collage of two captures:
-  the promo agent's chat with its video as a message, and the tester's browser session over
-  the checkout page
+- `assets/*.webp` — twelve screenshots from the desktop repo's `bin/readme-shots`, the same
+  captures as its README so the site and the README tell one story; `pulls-2` and `context-3`
+  are cut taller for their fixed-height plates. `video-browser-2.webp` is one collage of two
+  captures: the promo agent's chat with its video as a message, and the tester's browser
+  session over the checkout page. A replaced screenshot gets a new filename (`-2`, `-3`):
+  `_headers` caches `/assets/*` for a week
 - `assets/fonts/` — Bricolage Grotesque (OFL), self-hosted woff2; the display face, no
   system font stands in for it
 
