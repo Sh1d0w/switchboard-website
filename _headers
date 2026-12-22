@@ -2,6 +2,15 @@
 # (https://developers.cloudflare.com/workers/static-assets/headers/).
 # The filenames are not content-hashed, so no `immutable`.
 
+# The site has no scripts, forms or third-party content: everything else is refused. HSTS
+# matches the parent domain's (already includeSubDomains, preloaded).
+/*
+  Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
 /assets/*
   Cache-Control: public, max-age=604800
 
