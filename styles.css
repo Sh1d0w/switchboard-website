@@ -49,6 +49,9 @@ a { color: var(--ink); }
 a:focus-visible, .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 /* nav (also the privacy page header) */
+.skip { position: absolute; left: 16px; top: -64px; z-index: 10; padding: 10px 16px; border-radius: 8px; background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; }
+.skip:focus { top: 16px; }
+main:focus { outline: none; }
 .nav { border-bottom: 1px solid var(--line); }
 .nav .in { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; padding-bottom: 16px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 17px; }

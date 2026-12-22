@@ -20,6 +20,10 @@ URL handling (wrangler default `auto-trailing-slash`): `/` serves `index.html`,
 1. Create a Cloudflare API token with **Workers Scripts: Edit** (template
    "Edit Cloudflare Workers" works; it also includes the Workers Routes and
    account/user read permissions wrangler needs to resolve your account).
+   Limit it to this site's Cloudflare account (Account Resources: include
+   that one account only) and, under Zone Resources, to this site's zone; give
+   it no other permissions. The workflow pins its actions by commit and
+   wrangler by exact version, so only reviewed code ever sees the token.
 2. In this repo: **Settings → Secrets and variables → Actions → New repository
    secret**, name `CLOUDFLARE_API_TOKEN`, paste the token.
 

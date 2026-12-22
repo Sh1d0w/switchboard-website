@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<a class="skip" href="#content">Skip to content</a>
 <header class="nav">
   <div class="container in">
     <a class="brand" href="index.html" aria-label="Switchboard">
@@ -22,10 +23,10 @@
   </div>
 </header>
 
-<main>
+<main id="content" tabindex="-1">
   <article class="prose">
     <h1 class="display">Privacy policy</h1>
-    <p class="lede">Switchboard is software you run yourself. The apps are clients: they connect only to a Switchboard server whose address you type in. This policy is written from the apps' code, not from a template. <b>Effective: December 9, 2026</b></p>
+    <p class="lede">Switchboard is software you run yourself. The apps are clients: they connect only to a Switchboard server whose address you type in. This policy is written from the apps' code, not from a template. <b>Effective: December 22, 2026</b></p>
 
     <h2>The short version</h2>
     <ul>
@@ -36,7 +37,10 @@
     </ul>
 
     <h2>What the app stores on your device</h2>
-    <p>The app keeps a few preferences on your device: the server address you entered, your theme, and display settings. They never leave the device, and uninstalling the app removes them. System backup of the app is disabled, so Android copies none of it to your Google account.</p>
+    <p>The app keeps a few preferences on your device: the server address you entered, your theme, and display settings. When you pair the app with a server, it also stores that server's device token, encrypted with a key held in Android's keystore; it is what lets the app sign in to your server, and it is sent only to that server.</p>
+    <p>Pictures and files you open in a chat are kept in the app's cache so they don't download again; each is deleted 14 days after you last opened it.</p>
+    <p>None of this leaves the device, and uninstalling the app removes it. System backup and device-to-device transfer of the app are disabled, so Android copies none of it to your Google account or a new phone.</p>
+    <p>Files you choose to download are saved to your device's <code>Downloads/Switchboard</code> folder. They are yours: they stay there after you uninstall the app, until you delete them.</p>
 
     <h2>What leaves your device</h2>
     <p>Everything you do in the app: the messages you send, the chats and documents you view, the approvals you give. All of it travels over the connection to your own Switchboard server, and nowhere else. The app refuses plain unencrypted connections except to your own machine or private network (loopback, private ranges, Tailscale-style mesh addresses); everything else is encrypted.</p>
