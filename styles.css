@@ -79,6 +79,7 @@ main:focus { outline: none; }
 .plate.tight img { height: 380px; object-fit: cover; object-position: top center; }
 .plate.tight.tall img { height: 440px; }
 .plate.tight.left img { object-position: top left; }
+@media (min-width: 721px) and (max-width: 1020px) { .plate.tight.left img { height: auto; } }
 .stack { display: grid; gap: 20px; }
 
 /* feature rows */
