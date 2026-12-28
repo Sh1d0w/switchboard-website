@@ -79,6 +79,7 @@ main:focus { outline: none; }
 .plate.tight img { height: 380px; object-fit: cover; object-position: top center; }
 .plate.tight.tall img { height: 440px; }
 .plate.tight.left img { object-position: top left; }
+@media (min-width: 721px) and (max-width: 1020px) { .plate.tight.left img { height: auto; } }
 .stack { display: grid; gap: 20px; }
 
 /* feature rows */
@@ -147,6 +148,7 @@ main:focus { outline: none; }
 }
 @media (max-width: 720px) {
   .container { padding: 0 20px; }
+  .apps { padding-top: 48px; padding-bottom: 16px; }
   .nav nav { gap: 16px; }
   .nav nav a { font-size: 14px; }
   .hero { padding-top: 32px; }

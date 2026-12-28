@@ -37,7 +37,7 @@
       </p>
     </div>
     <figure class="plate">
-      <img src="assets/chat-2.webp" width="1200" height="924" alt="The current app: a coordinator delegating three agents in parallel, two draft pull requests opened, a reviewer checking one, with the needs-you inbox and artifacts beside the chat">
+      <img src="assets/chat-3.webp" width="1440" height="1000" alt="A Storefront project's chat: the coordinator started three agents in parallel, one reported and opened a pull request, one needs a decision and one is working; beside it the project's work, with an approval and a question to answer, a pull request ready to merge and what is being worked on">
     </figure>
   </section>
 
@@ -47,33 +47,58 @@
       <p>Give the app a Linux computer you can SSH into and it installs the server there: Docker, git, the network, checked by hash on both ends. No accounts and no cloud relay, your mesh is the lock: Tailscale, Headscale or your own. Add more machines over SSH afterwards and work follows the labels you set.</p>
     </div>
     <figure class="plate">
-      <img src="assets/machines-setup-2.webp" width="900" height="600" alt="Settings, Machines: this machine and a GPU box online, a NAS offline, and the add-a-machine form">
+      <img src="assets/machines-setup-3.webp" width="948" height="648" alt="Settings, Machines: the server itself and a GPU box online, a NAS offline, and the add-a-machine form">
     </figure>
   </section>
 
   <section class="feature container rev">
-    <figure class="plate tight">
-      <img src="assets/pulls-2.webp" width="520" height="319" alt="Pull requests for a chat: an open one with failing checks and conflicts, and a closed one with reviews">
+    <figure class="plate">
+      <img src="assets/dashboard.webp" width="1440" height="900" alt="The Dashboard: a card for each project, with an approval, a question and a pull request ready to merge on Storefront's, an urgent alert on Billing API's, and the feed beside them">
+    </figure>
+    <div class="copy">
+      <h2 class="display">See what needs you first</h2>
+      <p>The Dashboard has a card for each project, and what needs you is at the top of it: a question you answer right there, an approval, a pull request ready to merge. Then come new results and what is being worked on. A quiet project is one line, and in the sidebar each project is one row, with its agents behind an arrow.</p>
+    </div>
+  </section>
+
+  <section class="feature container">
+    <div class="copy">
+      <h2 class="display">Open a project on its work</h2>
+      <p>Work shows what the agents did, a row for each piece, and the one you open beside the list: the outcome, the screenshots that prove it, the pull request with its checks, and who reviewed it. Chat is one tab away, with the same work in a slim column beside it.</p>
+    </div>
+    <figure class="plate">
+      <img src="assets/work.webp" width="1440" height="900" alt="A project's Work tab: the list of what needs you, what is ready to merge, new results and what is being worked on; the opened piece shows its screenshots, its pull request with passing checks and the agent's report">
+    </figure>
+  </section>
+
+  <section class="feature container rev">
+    <figure class="plate">
+      <img src="assets/agents.webp" width="808" height="340" alt="Three agents in the coordinator's chat: one reported, one needs a decision, one is two steps into five; under them the pull request the first one opened, and the coordinator's summary">
     </figure>
     <div class="copy">
       <h2 class="display">One coordinator.<br>Agents beside it</h2>
-      <p>Every project has a coordinator chat. You describe the job, it plans the workflow, and starts sub-agents in parallel, each in its own container on its own branch, on the model that fits. They report back to it and to you; a reviewer agent on a different model can check a pull request before you read it.</p>
+      <p>Every project has a coordinator chat. You describe the job, it plans the workflow, and starts agents in parallel, each in its own container on its own branch, on the model that fits. They report back to it and to you; a reviewer agent on a different model can check a pull request before you read it.</p>
     </div>
   </section>
 
   <section class="feature container">
     <div class="copy">
       <h2 class="display">You approve what leaves</h2>
-      <p>Questions, approvals and review comments wait in one inbox, on every app. Agents open draft pull requests and nothing merges without your click. When an agent is stuck, it can ask the advisor, a stronger model of your choice, and carry on with a second opinion; the advisor also reviews finished work before handover.</p>
+      <p>Questions and approvals wait in one place, Needs you, on your phone too. An approval shows the exact commit it lets out. Agents open draft pull requests and nothing merges without your click. When an agent is stuck, it can ask the advisor, a stronger model of your choice, and carry on with a second opinion; the advisor also reviews finished work before handover.</p>
     </div>
-    <figure class="plate">
-      <img src="assets/advisor-3.webp" width="1200" height="572" alt="An agent that consulted the advisor while stuck on a Safari autofill bug, the advisor's answer, and the fix that followed">
-    </figure>
+    <div class="stack">
+      <figure class="plate">
+        <img src="assets/needs-you.webp" width="800" height="514" alt="Needs you: an approval to push a branch, with its exact commit, and an agent's question with two answers, one recommended">
+      </figure>
+      <figure class="plate">
+        <img src="assets/advisor-4.webp" width="1320" height="640" alt="An agent that consulted the advisor while stuck on a Safari autofill bug, the advisor's answer, and the fix that followed">
+      </figure>
+    </div>
   </section>
 
   <section class="feature container rev">
     <figure class="plate tight tall">
-      <img src="assets/canvas-3.webp" width="1200" height="644" alt="A design canvas in the current app: directions side by side at real size with the comment tool on">
+      <img src="assets/canvas-4.webp" width="1200" height="644" alt="A design canvas in the current app: directions side by side at real size with the comment tool on">
     </figure>
     <div class="copy">
       <h2 class="display">Point at the part you want changed</h2>
@@ -87,17 +112,17 @@
       <p>Run vLLM, llama.cpp or Ollama on your own GPU and work them like a frontier team, at your electricity bill instead of a per-token one. Anthropic, OpenAI, Google and OpenRouter sit beside your own server in the same list, and you can switch any chat's model as you go. Keys stay on your server; containers never see them.</p>
     </div>
     <figure class="plate">
-      <img src="assets/models-3.webp" width="980" height="628" alt="Settings, Models: a Claude subscription, an Anthropic API key with the advisor's model marked, and a self-hosted vLLM server on a GPU box, each with its models and capabilities">
+      <img src="assets/models-4.webp" width="960" height="720" alt="Settings, Models: a Claude subscription, an Anthropic API key, and a self-hosted vLLM server on a GPU box, each with its models and capabilities">
     </figure>
   </section>
 
   <section class="feature container rev">
-    <figure class="plate tight">
-      <img src="assets/machines-3.webp" width="900" height="594" alt="Machines with their Tailscale versions, load and limits, in the current app">
+    <figure class="plate">
+      <img src="assets/machines-4.webp" width="948" height="642" alt="Machines with their Tailscale versions, load and limits, in the current app">
     </figure>
     <div class="copy">
       <h2 class="display">Your mesh, your machines</h2>
-      <p>This machine, a workstation, a GPU box, a mini PC: chats run where the labels fit and stay there. Each machine reports its load, disk and the Tailscale it runs under, and leaves the pool only after its last chat finishes.</p>
+      <p>This machine, a workstation, a GPU box, a mini PC: chats run where the labels fit and stay there. Each machine reports its load, disk and the Tailscale it runs under, and leaves the pool only after its last chat finishes. What it can't run is in its Resources in Settings, not on your Dashboard.</p>
     </div>
   </section>
 
@@ -107,29 +132,24 @@
       <p>Each project keeps its memory in plain markdown: rules every agent follows, and notes that surface when a message is about them. Skills are written-down ways of working, built-in or your project's own, loaded when a task matches or started with a slash command.</p>
     </div>
     <figure class="plate">
-      <img src="assets/memory-2.webp" width="900" height="780" alt="The memory inspector: the project's rules, facts and notes as plain markdown files, with a tidy button">
+      <img src="assets/memory-3.webp" width="680" height="542" alt="The memory inspector: the project's rules, facts and notes as plain markdown files, with a tidy button">
     </figure>
   </section>
 
   <section class="feature container rev">
-    <div class="stack">
-      <figure class="plate">
-        <img src="assets/automations-2.webp" width="1040" height="716" alt="The Automations editor: schedules, instructions, project and model for each run">
-      </figure>
-      <figure class="plate">
-        <img src="assets/feed-2.webp" width="1320" height="634" alt="The Dashboard feed: an urgent staging-deploy alert, a pinned release checklist and the morning digest">
-      </figure>
-    </div>
+    <figure class="plate">
+      <img src="assets/automations-3.webp" width="1008" height="648" alt="The Automations editor: schedules, instructions, project and model for each run">
+    </figure>
     <div class="copy">
       <h2 class="display">Work on a schedule, news in one feed</h2>
-      <p>Automations run on their own model and schedule: "every night at 2, update the dependencies and open a draft PR if the tests pass". What your agents and automations post lands in the Dashboard feed, pinned items first, alerts marked.</p>
+      <p>Automations run on their own model and schedule: "every night at 2, update the dependencies and open a draft PR if the tests pass". What your agents and automations post lands in the feed beside the Dashboard's cards; an urgent alert is a row on its project's card.</p>
     </div>
   </section>
 
   <section class="feature container">
     <div class="copy">
       <h2 class="display">Agents that run apps and cut video</h2>
-      <p>Turn a project switch on and each chat gets its own Android emulator beside it, with full adb control, to run and show app changes; you can watch its screen live. The same goes for video: agents edit clips, cut motion videos to music, and return recordings you can annotate frame by frame.</p>
+      <p>Each chat has its own browser beside it, and an Android emulator once you turn it on for the project, to run and show app changes; you can watch its screen live. The same goes for video: agents edit clips, cut motion videos to music, and return recordings you can annotate frame by frame.</p>
     </div>
     <div class="stack">
       <figure class="plate">
@@ -140,22 +160,33 @@
 
   <section class="feature container rev">
     <figure class="plate tight left">
-      <img src="assets/context-3.webp" width="723" height="406" alt="The context panel: 89,400 of 200,000 tokens, broken down by conversation, tool results, instructions and cache">
+      <img src="assets/context-4.webp" width="723" height="406" alt="The context panel: 89,400 of 200,000 tokens, broken down by conversation, tool results, instructions and cache">
     </figure>
     <div class="copy">
       <h2 class="display">Know what the model holds</h2>
-      <p>The context gauge shows what the model actually holds, category by category, and how much came from cache. Today's spend, tokens and requests sit on the Dashboard, so a local model's work shows up as what it costs you to run.</p>
+      <p>The context gauge shows what the model actually holds, category by category, and how much came from cache. Today's cost is at the top of the Dashboard, with the tokens and requests behind it a click away, so a local model's work shows up as what it costs you to run.</p>
     </div>
+  </section>
+
+  <section class="feature container">
+    <div class="copy">
+      <h2 class="display">One Operator for every project</h2>
+      <p>Ask Operator, the server's own assistant, why an agent is stuck or what the week cost. It is one chat over all your projects: it reads the server for you, and proposes a change, or a message to an agent, as a card that shows exactly what you approve.</p>
+    </div>
+    <figure class="plate">
+      <img src="assets/operator.webp" width="1320" height="860" alt="Operator answering a health check, then proposing a message to the Billing API project's coordinator as a card with the whole text, Deny and Approve">
+    </figure>
   </section>
 
   <section class="feature container plain">
     <div class="copy">
       <h2 class="display">Run honestly, kept private</h2>
-      <p>Ask the Operator, the server's own assistant, why an agent is stuck or what the week cost; it reads the server for you and proposes changes you approve. Each agent runs in its own container with no network of its own, artifacts open in a sandbox, and model keys never enter a container. Backups are encrypted, restorable, and yours.</p>
+      <p>Each agent runs in its own container with no network of its own, artifacts open in a sandbox, and model keys never enter a container. Backups are encrypted, restorable, and yours.</p>
     </div>
     <div class="copy">
       <p><strong>Connected tools.</strong> MCP servers per project, with the approvals they need.</p>
       <p><strong>Web search.</strong> Through your server, under your project's rules.</p>
+      <p><strong>Archived chats.</strong> Every project's on one page in Settings: find, open, restore or delete them.</p>
       <p><strong>Export.</strong> Chats, usage and cost as JSON, whenever you want them.</p>
     </div>
   </section>
