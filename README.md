@@ -11,9 +11,9 @@ ready for a docs generator of its own.
 
 - `index.html` — the page: the approved "product first" design (direction C of the redesign
   canvas), stark white with a huge thesis headline, the current coordinator chat as the hero
-  shot, then a section per feature (setup/mesh, coordinator and sub-agents, approvals and
-  the advisor, canvas/artifacts, local models, machines, memory and skills, automations
-  and the feed, Android devices and video, context, Operator/sandboxing), the three apps
+  shot, then a section per feature (setup/mesh, the Dashboard, a project's Work, coordinator
+  and sub-agents, Needs you and the advisor, canvas/artifacts, local models, machines, memory
+  and skills, automations, Android devices and video, context, Operator, sandboxing), the three apps
   (Linux desktop, Mac, Android on Google Play with the official badge), and the install
   band with the real command (`swbctl setup`)
 - `privacy.html` — the privacy policy, required for the Google Play release. Written from the
@@ -21,11 +21,11 @@ ready for a docs generator of its own.
   effective date and contact email are filled in. Restyled to match the page; text unchanged
 - `styles.css` — all styles; breakpoints at 1020 / 720 / 480 px stack the feature rows and
   the app rows (the nav collapses to the logo mark at 480 px). No motion, no JavaScript
-- `assets/*.webp` — twelve screenshots from the desktop repo's `bin/readme-shots`, the same
-  captures as its README so the site and the README tell one story; `pulls-2` and `context-3`
-  are cut taller for their fixed-height plates. `video-browser-2.webp` is one collage of two
+- `assets/*.webp` — fifteen screenshots from the desktop repo's `bin/readme-shots`, the same
+  captures as its README so the site and the README tell one story; `context-4`
+  is cut taller for its fixed-height plate. `video-browser-2.webp` is one collage of two
   captures: the promo agent's chat with its video as a message, and the tester's browser
-  session over the checkout page. A replaced screenshot gets a new filename (`-2`, `-3`):
+  session over the checkout page. A replaced screenshot gets a new filename (`-2`, `-3`…):
   `_headers` caches `/assets/*` for a week
 - `assets/fonts/` — Bricolage Grotesque (OFL), self-hosted woff2; the display face, no
   system font stands in for it
