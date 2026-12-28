@@ -148,6 +148,7 @@ main:focus { outline: none; }
 }
 @media (max-width: 720px) {
   .container { padding: 0 20px; }
+  .apps { padding-top: 48px; padding-bottom: 16px; }
   .nav nav { gap: 16px; }
   .nav nav a { font-size: 14px; }
   .hero { padding-top: 32px; }

@@ -12,7 +12,7 @@ ready for a docs generator of its own.
 - `index.html` — the page: the approved "product first" design (direction C of the redesign
   canvas), stark white with a huge thesis headline, the current coordinator chat as the hero
   shot, then a section per feature (setup/mesh, the Dashboard, a project's Work, coordinator
-  and sub-agents, Needs you and the advisor, canvas/artifacts, local models, machines, memory
+  and agents, Needs you and the advisor, canvas/artifacts, local models, machines, memory
   and skills, automations, Android devices and video, context, Operator, sandboxing), the three apps
   (Linux desktop, Mac, Android on Google Play with the official badge), and the install
   band with the real command (`swbctl setup`)
